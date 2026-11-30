@@ -100,7 +100,7 @@ SELECT c.libelle,
        COUNT(DISTINCT ex.id_exemplaire) AS nb_exemplaires,
        COUNT(em.id_emprunt) AS nb_emprunts
 FROM categorie c
-LEFT JOIN livre l ON l.id_livre IS NOT NULL AND l.id_categorie = c.id_categorie
+LEFT JOIN livre l ON l.id_categorie = c.id_categorie
 LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
 LEFT JOIN emprunt em ON em.id_exemplaire = ex.id_exemplaire
 GROUP BY c.id_categorie, c.libelle;
